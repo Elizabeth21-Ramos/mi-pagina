@@ -1,0 +1,193 @@
+/* ============================================
+   ANIMACIONES
+   ============================================ */
+
+/* Typing effect para el nombre */
+.typing {
+    overflow: hidden;
+    white-space: nowrap;
+    animation: typing 2s steps(20) 0.5s forwards, blink 0.8s step-end infinite;
+    width: 0;
+}
+
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes blink {
+    50% { opacity: 0.5; }
+}
+
+/* Fade in con slide para secciones */
+.section-animate {
+    opacity: 0;
+    transform: translateY(40px);
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+.section-animate:nth-of-type(1) { animation-delay: 0.2s; }
+.section-animate:nth-of-type(2) { animation-delay: 0.3s; }
+.section-animate:nth-of-type(3) { animation-delay: 0.4s; }
+.section-animate:nth-of-type(4) { animation-delay: 0.5s; }
+.section-animate:nth-of-type(5) { animation-delay: 0.6s; }
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animación de las barras de progreso */
+@keyframes fillBar {
+    from { width: 0; }
+    to { width: var(--progress); }
+}
+
+.skill-progress {
+    animation: fillBar 1.5s ease forwards;
+}
+
+/* Efecto de pulso en el scroll indicator */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+    }
+    50% {
+        opacity: 0.6;
+        transform: translate(-50%, 5px) scale(0.95);
+    }
+}
+
+.scroll-indicator {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* Hover suave en cards */
+.skill-card,
+.education-card,
+.stat-item,
+.timeline-content,
+.contact-item {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Animación de entrada para las tags */
+.tag {
+    animation: scaleIn 0.4s ease backwards;
+}
+
+.tag:nth-child(1) { animation-delay: 0.1s; }
+.tag:nth-child(2) { animation-delay: 0.15s; }
+.tag:nth-child(3) { animation-delay: 0.2s; }
+.tag:nth-child(4) { animation-delay: 0.25s; }
+.tag:nth-child(5) { animation-delay: 0.3s; }
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Smooth reveal para los items del timeline */
+.timeline-item {
+    opacity: 0;
+    transform: translateX(-30px);
+    animation: slideInLeft 0.6s ease forwards;
+}
+
+.timeline-item:nth-child(1) { animation-delay: 0.3s; }
+.timeline-item:nth-child(2) { animation-delay: 0.5s; }
+.timeline-item:nth-child(3) { animation-delay: 0.7s; }
+
+@keyframes slideInLeft {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Animación del dot en timeline */
+.timeline-dot {
+    animation: scalePulse 1s ease infinite;
+}
+
+@keyframes scalePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* Efecto parallax suave en hero */
+.hero-content {
+    animation: heroFadeIn 1s ease forwards;
+}
+
+@keyframes heroFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Rotación suave del avatar */
+.avatar:hover {
+    animation: rotateAvatar 0.6s ease;
+}
+
+@keyframes rotateAvatar {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.1); }
+    100% { transform: rotate(360deg) scale(1); }
+}
+
+/* Efecto de onda en botones */
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* Animación para contact items */
+.contact-item:hover .contact-icon {
+    animation: shake 0.5s ease;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px) rotate(-5deg); }
+    75% { transform: translateX(5px) rotate(5deg); }
+}
+
+/* Reducir animaciones para usuarios con preferencias de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

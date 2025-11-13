@@ -1,0 +1,49 @@
+services:
+  cv-angela:
+    container_name: cv-angela-ramos
+    image: pagina:0.1
+    restart: unless-stopped
+    networks:
+      - traefik_net
+    labels:
+      # Habilitar Traefik
+      - "traefik.enable=true"
+
+      # Router HTTP
+      - "traefik.http.routers.cv-angela.rule=Host(`eliza.eramos.me`)"
+      - "traefik.http.routers.cv-angela.entrypoints=web"
+      - "traefik.http.routers.cv-angela.middlewares=cv-angela-https-redirect"
+
+      # Middleware para redirección HTTPS
+      - "traefik.http.middlewares.cv-angela-https-redirect.redirectscheme.scheme=https"
+      - "traefik.http.middlewares.cv-angela-https-redirect.redirectscheme.permanent=true"
+
+      # Router HTTPS
+      - "traefik.http.routers.cv-angela-secure.rule=Host(`eliza.eramos.me`)"
+      - "traefik.http.routers.cv-angela-secure.entrypoints=websecure"
+      - "traefik.http.routers.cv-angela-secure.tls=true"
+      - "traefik.http.routers.cv-angela-secure.tls.certresolver=myresolver"
+
+      # Servicio
+      - "traefik.http.services.cv-angela.loadbalancer.server.port=8000"
+
+      # Middlewares adicionales (opcional)
+      - "traefik.http.routers.cv-angela-secure.middlewares=cv-angela-headers"
+      - "traefik.http.middlewares.cv-angela-headers.headers.customresponseheaders.X-Robots-Tag=index, follow"
+      - "traefik.http.middlewares.cv-angela-headers.headers.sslredirect=true"
+      - "traefik.http.middlewares.cv-angela-headers.headers.stsSeconds=31536000"
+      - "traefik.http.middlewares.cv-angela-headers.headers.stsIncludeSubdomains=true"
+      - "traefik.http.middlewares.cv-angela-headers.headers.stsPreload=true"
+      - "traefik.http.middlewares.cv-angela-headers.headers.customFrameOptionsValue=SAMEORIGIN"
+    environment:
+      - TZ=America/Bogota
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+networks:
+  traefik_net:
+        external: true
